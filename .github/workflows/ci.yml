@@ -14,6 +14,20 @@ jobs:
   backend-test:
     name: Backend Tests (pytest)
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hermeneus_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: backend
@@ -31,7 +45,8 @@ jobs:
       - name: Run pytest suite
         env:
           APP_ENV: development
-        run: pytest -q
+          POSTGRES_TEST_URL: postgresql://postgres:postgres@127.0.0.1:5432/hermeneus_test
+        run: python -m pytest -q
 
   frontend-test:
     name: Frontend Tests, Lint & Build

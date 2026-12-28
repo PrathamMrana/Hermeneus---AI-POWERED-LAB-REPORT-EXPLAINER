@@ -63,6 +63,12 @@ def test_qmark_translator_preserves_quoted_literals_and_escapes_percent():
 
 @pytest.fixture(scope="module")
 def disposable_postgres_dsn():
+    env_dsn = (os.getenv("POSTGRES_TEST_URL") or "").strip()
+    if env_dsn:
+        yield env_dsn
+        close_db_pools()
+        return
+
     initdb_bin = _find_pg_bin("initdb")
     pg_ctl_bin = _find_pg_bin("pg_ctl")
     psql_bin = _find_pg_bin("psql")
