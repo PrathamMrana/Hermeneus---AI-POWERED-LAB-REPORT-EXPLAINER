@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hermeneus — AI-Powered Medical Report Explainer. Turn complex DOCX laboratory terminology into clear, simple explanations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Hermeneus — Medical Report Explainer</title>
+    <script>
+      ;(function () {
+        try {
+          var stored = window.localStorage.getItem('hermeneus.theme')
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia &&
+                  window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          var root = document.documentElement
+          root.classList.toggle('dark', theme === 'dark')
+          root.dataset.theme = theme
+          root.style.colorScheme = theme
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body class="bg-[#F5F3EF] text-[#171C19] antialiased selection:bg-[#70D0A8]/30 selection:text-[#171C19] dark:bg-[#0B110F] dark:text-[#F2F5F3] dark:selection:text-[#F2F5F3]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

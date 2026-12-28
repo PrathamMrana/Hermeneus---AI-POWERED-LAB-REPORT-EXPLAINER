@@ -1,0 +1,345 @@
+"""Dual SQLite & PostgreSQL connection management, pooling, and versioned migrations."""
+
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import sqlite3
+import threading
+from typing import Any, Iterator
+
+from app.core.config import (
+    DATA_DIR,
+    DATABASE_URL,
+    DB_PATH,
+    DB_POOL_MAX_SIZE,
+    DB_POOL_MIN_SIZE,
+    PRIVATE_UPLOAD_DIR,
+)
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def is_postgres_dsn(dsn: str | None = None) -> bool:
+    raw = (dsn if dsn is not None else os.getenv("DATABASE_URL", DATABASE_URL)).strip().lower()
+    return raw.startswith("postgresql://") or raw.startswith("postgres://")
+
+
+def _active_postgres_dsn() -> str:
+    raw = os.getenv("DATABASE_URL", DATABASE_URL).strip()
+    if raw.lower().startswith("postgres://"):
+        return "postgresql://" + raw[len("postgres://") :]
+    return raw
+
+
+def _ensure_private_dirs() -> None:
+    for directory in (DATA_DIR, DB_PATH.parent, PRIVATE_UPLOAD_DIR):
+        directory.mkdir(parents=True, exist_ok=True)
+        try:
+            os.chmod(directory, 0o700)
+        except OSError:
+            pass
+
+
+_MIGRATIONS: list[tuple[int, str]] = [
+    (
+        1,
+        """
+        CREATE TABLE IF NOT EXISTS users (
+            id TEXT PRIMARY KEY,
+            full_name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            is_active INTEGER NOT NULL DEFAULT 1
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+
+        CREATE TABLE IF NOT EXISTS sessions (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            token_hash TEXT UNIQUE NOT NULL,
+            created_at TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            revoked_at TEXT
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_sessions_token_hash ON sessions(token_hash);
+        CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
+
+        CREATE TABLE IF NOT EXISTS reports (
+            id TEXT PRIMARY KEY,
+            user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            filename TEXT NOT NULL,
+            content_sha256 TEXT NOT NULL,
+            file_size_bytes INTEGER NOT NULL,
+            storage_rel_path TEXT,
+            processing_status TEXT NOT NULL,
+            report_type TEXT NOT NULL,
+            parameter_count INTEGER NOT NULL DEFAULT 0,
+            complete_count INTEGER NOT NULL DEFAULT 0,
+            partial_count INTEGER NOT NULL DEFAULT 0,
+            ambiguous_count INTEGER NOT NULL DEFAULT 0,
+            failed_count INTEGER NOT NULL DEFAULT 0,
+            metadata_json TEXT NOT NULL DEFAULT '{}',
+            result_json TEXT NOT NULL,
+            error_message TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_reports_user_created ON reports(user_id, created_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_reports_user_sha ON reports(user_id, content_sha256);
+        CREATE INDEX IF NOT EXISTS idx_reports_user_status ON reports(user_id, processing_status);
+
+        CREATE TABLE IF NOT EXISTS activity_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            report_id TEXT,
+            action TEXT NOT NULL,
+            summary TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_activity_user_created ON activity_logs(user_id, created_at DESC);
+        """,
+    ),
+    (
+        2,
+        """
+        CREATE TABLE IF NOT EXISTS report_explanations (
+            id TEXT PRIMARY KEY,
+            report_id TEXT NOT NULL REFERENCES reports(id) ON DELETE CASCADE,
+            user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            explanation_version TEXT NOT NULL,
+            scope_key TEXT NOT NULL,
+            provider_used TEXT NOT NULL,
+            model_used TEXT NOT NULL,
+            fallback_occurred INTEGER NOT NULL DEFAULT 0,
+            explanation_json TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            UNIQUE(report_id, user_id, explanation_version, scope_key)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_explanations_lookup
+            ON report_explanations(user_id, report_id, explanation_version, scope_key);
+        """,
+    ),
+    (
+        3,
+        """
+        ALTER TABLE report_explanations
+            ADD COLUMN source_data_sha256 TEXT NOT NULL DEFAULT '';
+        """,
+    ),
+]
+
+
+def _pg_migration_sql(version: int, sqlite_sql: str) -> str:
+    if version == 1:
+        return sqlite_sql.replace(
+            "id INTEGER PRIMARY KEY AUTOINCREMENT,",
+            "id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,",
+        )
+    if version == 3:
+        return (
+            "ALTER TABLE report_explanations "
+            "ADD COLUMN IF NOT EXISTS source_data_sha256 TEXT NOT NULL DEFAULT '';"
+        )
+    return sqlite_sql
+
+
+def _translate_qmark_to_pyformat(sql: str) -> str:
+    """Translate SQLite `?` bind placeholders to psycopg `%s` outside quoted string literals."""
+    out: list[str] = []
+    in_single = False
+    i = 0
+    n = len(sql)
+    while i < n:
+        ch = sql[i]
+        if ch == "'":
+            out.append(ch)
+            if in_single and i + 1 < n and sql[i + 1] == "'":
+                out.append("'")
+                i += 2
+                continue
+            in_single = not in_single
+        elif ch == "?" and not in_single:
+            out.append("%s")
+        elif ch == "%" and not in_single:
+            out.append("%%")
+        else:
+            out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+class _PostgresConnectionAdapter:
+    """Adapter exposing SQLite-compatible `.execute(sql, params)` over a psycopg connection."""
+
+    def __init__(self, pg_conn: Any) -> None:
+        self._conn = pg_conn
+
+    def execute(self, sql: str, params: tuple[Any, ...] | list[Any] | None = None) -> Any:
+        pg_sql = _translate_qmark_to_pyformat(sql)
+        cur = self._conn.cursor()
+        if params is None:
+            cur.execute(pg_sql)
+        else:
+            cur.execute(pg_sql, tuple(params))
+        return cur
+
+    def commit(self) -> None:
+        self._conn.commit()
+
+    def rollback(self) -> None:
+        self._conn.rollback()
+
+
+_INITIALIZED_PATHS: set[Path] = set()
+_INITIALIZED_PG_DSNS: set[str] = set()
+_PG_POOL_LOCK = threading.Lock()
+_PG_POOLS: dict[str, Any] = {}
+
+
+def _get_pg_pool(dsn: str):
+    from psycopg.rows import dict_row
+    from psycopg_pool import ConnectionPool
+
+    with _PG_POOL_LOCK:
+        pool = _PG_POOLS.get(dsn)
+        if pool is None or getattr(pool, "closed", False):
+            pool = ConnectionPool(
+                conninfo=dsn,
+                min_size=DB_POOL_MIN_SIZE,
+                max_size=DB_POOL_MAX_SIZE,
+                timeout=15.0,
+                kwargs={"row_factory": dict_row, "connect_timeout": 10},
+                check=ConnectionPool.check_connection,
+                open=True,
+            )
+            _PG_POOLS[dsn] = pool
+        return pool
+
+
+def close_db_pools() -> None:
+    """Gracefully close all open PostgreSQL connection pools on application shutdown."""
+    with _PG_POOL_LOCK:
+        for pool in _PG_POOLS.values():
+            try:
+                pool.close()
+            except Exception:
+                pass
+        _PG_POOLS.clear()
+
+
+def _run_postgres_migrations(dsn: str) -> None:
+    pool = _get_pg_pool(dsn)
+    with pool.connection() as conn:
+        # Advisory lock prevents race conditions across concurrent startup workers
+        conn.execute("SELECT pg_advisory_lock(73829104)")
+        try:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS schema_migrations (
+                    version INTEGER PRIMARY KEY,
+                    applied_at TEXT NOT NULL
+                );
+                """
+            )
+            applied = {
+                row["version"]
+                for row in conn.execute("SELECT version FROM schema_migrations").fetchall()
+            }
+            for version, sqlite_sql in _MIGRATIONS:
+                if version not in applied:
+                    pg_sql = _pg_migration_sql(version, sqlite_sql)
+                    for stmt in [s.strip() for s in pg_sql.split(";") if s.strip()]:
+                        conn.execute(stmt)
+                    conn.execute(
+                        "INSERT INTO schema_migrations (version, applied_at) VALUES (%s, %s)",
+                        (version, utc_now_iso()),
+                    )
+            conn.commit()
+        finally:
+            conn.execute("SELECT pg_advisory_unlock(73829104)")
+    _INITIALIZED_PG_DSNS.add(dsn)
+
+
+def run_migrations(db_path: Path | None = None) -> None:
+    if db_path is None and is_postgres_dsn():
+        _run_postgres_migrations(_active_postgres_dsn())
+        return
+
+    target = (db_path or DB_PATH).resolve()
+    _ensure_private_dirs()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(str(target), timeout=15.0) as conn:
+        conn.execute("PRAGMA foreign_keys = ON;")
+        conn.execute("PRAGMA journal_mode = WAL;")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS schema_migrations (
+                version INTEGER PRIMARY KEY,
+                applied_at TEXT NOT NULL
+            );
+            """
+        )
+        applied = {
+            row[0]
+            for row in conn.execute("SELECT version FROM schema_migrations").fetchall()
+        }
+        for version, sql in _MIGRATIONS:
+            if version not in applied:
+                conn.executescript(sql)
+                conn.execute(
+                    "INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)",
+                    (version, utc_now_iso()),
+                )
+        conn.commit()
+    try:
+        os.chmod(target, 0o600)
+    except OSError:
+        pass
+    _INITIALIZED_PATHS.add(target)
+
+
+@contextmanager
+def get_db_connection(db_path: Path | None = None) -> Iterator[Any]:
+    if db_path is None and is_postgres_dsn():
+        dsn = _active_postgres_dsn()
+        if dsn not in _INITIALIZED_PG_DSNS:
+            _run_postgres_migrations(dsn)
+        pool = _get_pg_pool(dsn)
+        with pool.connection() as pg_conn:
+            adapter = _PostgresConnectionAdapter(pg_conn)
+            try:
+                yield adapter
+                pg_conn.commit()
+            except Exception:
+                try:
+                    pg_conn.rollback()
+                except Exception:
+                    pass
+                raise
+        return
+
+    target = (db_path or DB_PATH).resolve()
+    if target not in _INITIALIZED_PATHS:
+        run_migrations(target)
+    conn = sqlite3.connect(str(target), timeout=15.0, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON;")
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()

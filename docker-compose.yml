@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      APP_ENV: production
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?Set a >=32 character random secret before starting production compose}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-https://localhost}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      COOKIE_SAMESITE: lax
+      EXPOSE_API_DOCS: "false"
+      TRUST_PROXY_HEADERS: "true"
+      MAX_UPLOAD_SIZE_MB: "10"
+      RATE_LIMIT_ENABLED: "true"
+    volumes:
+      - hermeneus_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: "1.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: "0.5"
+    restart: unless-stopped
+
+volumes:
+  hermeneus_data:
