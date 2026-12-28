@@ -1157,8 +1157,7 @@ def test_http_retries_rate_limit_timeout_and_no_retry_on_invalid_key(monkeypatch
     assert result == {"ok": True}
     assert call_counter["count"] == ai_providers.AI_MAX_RETRIES + 1
     assert [attempt.provider_status_code for attempt in result.request_attempts] == [
-        503,
-        503,
+        *([503] * ai_providers.AI_MAX_RETRIES),
         200,
     ]
 
