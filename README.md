@@ -5,85 +5,97 @@
 <br />
 
 [![CI/CD](https://img.shields.io/github/actions/workflow/status/PrathamMrana/Hermeneus---AI-POWERED-LAB-REPORT-EXPLAINER/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI%2FCD)](https://github.com/PrathamMrana/Hermeneus---AI-POWERED-LAB-REPORT-EXPLAINER/actions/workflows/ci.yml)
-![Backend](https://img.shields.io/badge/FastAPI-Python%203.13-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Frontend](https://img.shields.io/badge/React%2019-Vite%208%20%7C%20Tailwind%204-2563EB?style=for-the-badge&logo=react&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.13-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React%2019-Vite%208%20%7C%20Tailwind%204-2563EB?style=for-the-badge&logo=react&logoColor=white)
 ![Database](https://img.shields.io/badge/SQLite%20%7C%20PostgreSQL%2016-Dual%20Engine-336791?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Tests](https://img.shields.io/badge/Tests-226%20Passing-16A34A?style=for-the-badge&logo=pytest&logoColor=white)
-![Cost](https://img.shields.io/badge/Staging%20Stack-%E2%82%B90%2Fmonth%20Free%20Tier-0F766E?style=for-the-badge)
+![Cost](https://img.shields.io/badge/Staging-%E2%82%B90%2Fmonth%20Free%20Tier-0F766E?style=for-the-badge)
 
 <br />
 
-**[Architecture](#-system-architecture)** ·
-**[3-Level XAI](#-3-level-progressive-explanation-engine)** ·
-**[AI Waterfall](#-7-layer-ai-waterfall--anti-hallucination-gate)** ·
-**[Health Timeline](#-health-timeline--longitudinal-comparison)** ·
-**[Quick Start](#-quick-start)** ·
-**[API Docs](#-api-reference)** ·
-**[Free Deployment](#-0month-free-tier-deployment)**
+**[✨ Why Hermeneus](#-why-hermeneus-stands-out)** ·
+**[🏗️ Architecture](#%EF%B8%8F-system-architecture)** ·
+**[🧠 3-Level XAI](#-3-level-progressive-explanation-engine)** ·
+**[🛡️ AI Waterfall](#%EF%B8%8F-7-layer-ai-waterfall--safety-gate)** ·
+**[📈 Timeline](#-health-timeline--longitudinal-comparison)** ·
+**[🚀 Quick Start](#-quick-start)** ·
+**[📡 API](#-api-reference)** ·
+**[☁️ Deploy](#%EF%B8%8F-0month-free-tier-deployment)**
 
 <br />
 
-> **Educational Use Only:** Hermeneus explains laboratory report terminology, reference intervals, and observed numerical changes for **educational understanding**. It does **not** diagnose diseases, prescribe medications, recommend dosages, or replace a qualified clinician.
+<table>
+<tr>
+<td align="center" width="16%"><h3>📄 6</h3><sub>Document Formats</sub></td>
+<td align="center" width="16%"><h3>🔬 40+</h3><sub>Analyte Profiles</sub></td>
+<td align="center" width="16%"><h3>🌐 3</h3><sub>Native Languages</sub></td>
+<td align="center" width="16%"><h3>🤖 7</h3><sub>AI Fallback Layers</sub></td>
+<td align="center" width="16%"><h3>✅ 226</h3><sub>Automated Tests</sub></td>
+<td align="center" width="16%"><h3>🔒 ₹0</h3><sub>Free Staging Stack</sub></td>
+</tr>
+</table>
+
+> **⚕️ Medical Disclaimer:** Hermeneus is an **educational platform only**. It does **not** diagnose conditions, prescribe medications, recommend dosages, or replace a qualified healthcare clinician.
 
 </div>
 
 ---
 
-## Why Hermeneus Is Different
+## ✨ Why Hermeneus Stands Out
 
-Most "AI report explainers" paste raw text into a single LLM prompt and hope for the best. **Hermeneus is engineered as a deterministic clinical-data pipeline first, and a multilingual AI explainer second.**
+Most "AI lab explainers" paste raw report text into a single LLM prompt and hope for accuracy. **Hermeneus is built as a deterministic clinical-data engine first — and a validated multilingual AI explainer second.**
 
-| Concern | Generic LLM Wrapper | Hermeneus |
+| Dimension | ❌ Generic LLM Wrapper | ✅ Hermeneus |
 |---|---|---|
-| **Data Extraction** | Dumps raw text into prompts | Unified IR across **6 formats** (`PDF`, `DOCX`, `DOC`, `TXT`, `RTF`, `ODT`) with source provenance |
-| **Range Math** | Lets the LLM guess numbers | Exact **`Decimal` calculations** for bounded (`13.0–17.0`) and one-sided (`<130`, `>=40`) intervals |
-| **Hallucinations** | Unchecked prose | **Strict validation gate** rejects invented values, altered units/flags, wrong language & diagnostic claims |
-| **Explanations** | Generic definitions | **3 progressive levels** anchored to your exact number, unit decoder & same-report sibling panels |
-| **Provider Outages** | App breaks on `429`/`503` | **7-layer waterfall** with `HTTP 413` adaptive chunk halving + instant local 3-level fallback |
-| **Languages** | English-only or mixed script | **English, हिन्दी (Devanagari), ગુજરાતી (Gujarati)** with strict requested-script validation |
-| **Longitudinal Trends** | Blind name matching | Safe compatibility engine guarding units, specimens, methodologies & zero-baseline percentages |
-| **Data Isolation** | Shared buckets / public URLs | `scrypt` + `HttpOnly` JWT + DB sessions + strict `user_id` scoping + private signed URLs |
+| **📄 Extraction** | Dumps raw text into prompts | Unified IR across **6 formats** (`PDF`, `DOCX`, `DOC`, `TXT`, `RTF`, `ODT`) with source provenance |
+| **📐 Range Math** | Lets the LLM guess numbers | Exact **`Decimal` calculations** for bounded (`13.0–17.0`) and one-sided (`<130`, `>=40`) intervals |
+| **🛡️ Hallucination Control** | Unchecked AI prose | **Strict validator** blocks invented values, altered units/flags, wrong scripts & diagnostic claims |
+| **🧠 Explanation Depth** | Generic definitions | **3 progressive levels** anchored to your exact value, unit decoder & same-report sibling panels |
+| **⚡ Reliability** | Breaks on `429` / `503` | **7-layer waterfall** with `HTTP 413` adaptive chunk halving + instant offline 3-level fallback |
+| **🌐 Languages** | English-only or mixed text | **English · हिन्दी · ગુજરાતી** with strict requested-script verification |
+| **📈 Trends** | Blind name matching | Compatibility engine guarding units, specimens, methodologies & zero-baseline percentages |
+| **🔐 Privacy & Storage** | Public buckets / weak auth | `scrypt` + `HttpOnly` JWT + DB sessions + strict `user_id` scoping + private signed URLs |
 
 ---
 
-## Feature Highlights
+## 🎯 Feature Showcase
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### Multi-Format Clinical Extraction
+### 📄 Multi-Format Clinical Extraction
 - **6 formats:** `.pdf`, `.docx`, `.doc`, `.txt`, `.rtf`, `.odt`
-- **TXT Pipe Tables:** Handles empty trailing columns (`INR | 1.1 | | 0.8-1.2 |`), Markdown separators, header synonyms, soft-wrapped rows & mixed prose without false positives
-- **Integrity Guards:** MIME + magic-byte validation, ZIP-bomb limit (`50 MB / 500 entries`), path-traversal rejection & `10 MB` streaming cap
-- **Honest Limitations:** Scanned-only PDFs report `scanned_pdf_no_ocr` when Tesseract isn't installed instead of fabricating values
+- **TXT Pipe Tables:** Reconstructs empty trailing columns (`INR | 1.1 | | 0.8-1.2 |`), Markdown separators, header synonyms, soft-wrapped rows & mixed prose
+- **Security Guards:** MIME + magic-byte checks, ZIP-bomb limit (`50 MB / 500 entries`), path-traversal protection & `10 MB` streaming cap
+- **Honest OCR Reporting:** Scanned-only PDFs return `scanned_pdf_no_ocr` instead of fabricating numbers
 
 </td>
 <td width="50%" valign="top">
 
-### Multilingual 3-Level XAI Engine
-- **40+ analyte profiles** across CBC & differentials, biochemistry, liver/renal panels, lipids, thyroid, iron studies, vitamins, coagulation (`PT`, `INR`, `aPTT`, `D-Dimer`, `Fibrinogen`), inflammation (`CRP`, `ESR`), and urinalysis
-- **Native scripts:** English (`en`), Hindi (`hi`), Gujarati (`gu`)
-- **Zero filler:** Every analyte explains *what it is, what the unit means, exact distance from bounds, related same-report results, biological mechanism,* and *clinical limits*
+### 🧠 3-Level Progressive XAI Engine
+- **40+ curated profiles:** CBC & differentials, biochemistry, liver/renal panels, lipids, thyroid, iron studies, vitamins, coagulation (`PT`, `INR`, `aPTT`, `D-Dimer`, `Fibrinogen`), inflammation (`CRP`, `ESR`), and urinalysis
+- **Native multilingual prose:** English (`en`), Hindi (`hi`), Gujarati (`gu`)
+- **Zero filler:** Explains *what it is, what the unit means, exact distance from bounds, related same-report results, biological mechanism,* and *clinical limits*
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### Health Timeline & Comparison
-- Compares 2+ reports chronologically using **verified report/collection dates**
+### 📈 Health Timeline & Comparison
+- Compares 2+ reports chronologically using **verified clinical/report dates**
 - Enforces **unit, specimen & methodology compatibility** before plotting
 - Safe `Decimal` deltas + undefined zero-baseline protection
-- Interactive SVG trend charts with localized tooltips, theme support & **8-category non-comparable diagnostics**
+- Interactive SVG trend charts with localized tooltips & **8-category non-comparable diagnostics**
 
 </td>
 <td width="50%" valign="top">
 
-### Production-Grade Foundations
+### 🏗️ Cloud-Ready Architecture
 - **Dual DB engine:** SQLite WAL (local/dev) & **PostgreSQL 16** (`psycopg` + `psycopg-pool`, advisory-locked migrations)
-- **Private storage:** Local restricted disk (`0700`/`0600`) or **Supabase Private Bucket** (`STORAGE_BACKEND=supabase`) with short-lived signed URLs (`30–600s`)
-- **UI & Accessibility:** Intentional Light/Dark Mode, verified down to **`346 × 800`** mobile with zero horizontal overflow
+- **Private storage:** Restricted local disk (`0700`/`0600`) or **Supabase Private Bucket** (`STORAGE_BACKEND=supabase`) with short-lived signed URLs (`30–600s`)
+- **Polished UI:** Intentional Light/Dark Mode, verified down to **`346 × 800`** mobile with zero horizontal overflow
 
 </td>
 </tr>
@@ -91,34 +103,34 @@ Most "AI report explainers" paste raw text into a single LLM prompt and hope for
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TB
-    subgraph Client["Frontend · React 19 + Vite 8 + Tailwind 4"]
+    subgraph Client["💻 Frontend · React 19 + Vite 8 + Tailwind 4"]
         UI["Landing · Auth · Dashboard · Upload · Results · History · Timeline · Settings"]
         STATE["i18n (EN / HI / GU) · Theme (Light / Dark) · Dedup API Client"]
     end
 
-    subgraph Edge["Proxy / TLS Layer"]
+    subgraph Edge["🌍 Proxy / TLS Layer"]
         NGX["Nginx (unprivileged) / Cloudflare Pages / Vercel"]
     end
 
-    subgraph Backend["Backend · FastAPI + Uvicorn (Python 3.13)"]
-        AUTH["Auth & Session Revocation\nscrypt · HS256 JWT · HttpOnly Cookie"]
-        EXT["Multi-Format Extractor\nPDF · DOCX · DOC · TXT · RTF · ODT"]
-        XAI["Deterministic XAI Engine\nDecimal Math · Panel Synthesis"]
-        VAL["Anti-Hallucination & Safety Gate\nNumeric · Script · Specimen · Prompt-Injection"]
-        TIME["Health Timeline Engine\nCompatibility Matrix · Delta Math"]
+    subgraph Backend["⚙️ Backend · FastAPI + Uvicorn (Python 3.13)"]
+        AUTH["🔐 Auth & Session Revocation\nscrypt · HS256 JWT · HttpOnly Cookie"]
+        EXT["📄 Multi-Format Extractor\nPDF · DOCX · DOC · TXT · RTF · ODT"]
+        XAI["📐 Deterministic XAI Engine\nDecimal Math · Panel Synthesis"]
+        VAL["🛡️ Safety & Anti-Hallucination Gate\nNumeric · Script · Specimen · Injection"]
+        TIME["📈 Health Timeline Engine\nCompatibility Matrix · Delta Math"]
     end
 
-    subgraph AI["7-Layer Explanation Waterfall"]
+    subgraph AI["🤖 7-Layer Explanation Waterfall"]
         P["Sarvam → Gemini → Groq → OpenRouter → Cerebras → Hugging Face"]
         FB["LocalDeterministicProvider\n(All 3 Levels Offline)"]
     end
 
-    subgraph Store["Private Persistence"]
-        DB[("SQLite (WAL) / PostgreSQL 16\nVersioned Advisory-Locked Migrations")]
+    subgraph Store["🗄️ Private Persistence"]
+        DB[("SQLite (WAL) / PostgreSQL 16\nAdvisory-Locked Migrations")]
         OBJ[("Local 0700 Disk / Supabase Private Bucket\nSigned URLs Only")]
     end
 
@@ -135,17 +147,17 @@ flowchart TB
 
 ---
 
-## End-to-End Request Pipeline
+## 🔄 End-to-End Request Pipeline
 
 ```mermaid
 sequenceDiagram
-    participant U as User Browser
-    participant API as FastAPI Backend
-    participant EXT as Format Extractor & Parser
-    participant XAI as Deterministic XAI
-    participant AI as AI Waterfall (6 Providers)
-    participant VAL as Safety Validator
-    participant DB as SQLite / PostgreSQL
+    participant U as 👤 User Browser
+    participant API as ⚙️ FastAPI Backend
+    participant EXT as 📄 Extractor & Parser
+    participant XAI as 📐 Deterministic XAI
+    participant AI as 🤖 AI Waterfall
+    participant VAL as 🛡️ Safety Validator
+    participant DB as 🗄️ SQLite / PostgreSQL
 
     U->>API: POST /api/reports/upload (PDF/DOCX/DOC/TXT/RTF/ODT)
     API->>EXT: Signature + ZIP/MIME check → unified IR extraction
@@ -163,64 +175,61 @@ sequenceDiagram
 
 ---
 
-## 3-Level Progressive Explanation Engine
+## 🧠 3-Level Progressive Explanation Engine
 
-Using a real extracted example (**`Hemoglobin = 13.4 g/dL`**, printed range **`13.0–17.0 g/dL`**):
+Anchored to a real extracted measurement (**`Hemoglobin = 13.4 g/dL`**, printed range **`13.0–17.0 g/dL`**):
 
-> **Level 1 · Explain Like I'm Five**
-> *"Think of hemoglobin as tiny red delivery trucks packed inside your red blood cells. Made inside your bone marrow with iron, they pick up oxygen from your lungs and drop it off to your brain, muscles, and heart."*
+| Level | Audience | What Hermeneus Shows |
+|---|---|---|
+| **🟢 Level 1 · ELI5** | Zero medical background | *"Think of hemoglobin as tiny red delivery trucks packed inside your red blood cells. Made in your bone marrow with iron, they carry oxygen from your lungs to your brain, muscles, and heart."* |
+| **🔵 Level 2 · Your Report** | Reading your exact number | *"Your actual result is **`13.4 g/dL`** against **`13.0–17.0 g/dL`** — **`0.4 g/dL` above the lower limit (`13.0`)** and **`3.6 g/dL` below the upper limit (`17.0`)**. Same-report peers: `RBC`, `PCV`, `MCV`, `MCH`."* |
+| **🟣 Level 3 · Deep Science** | Deeper understanding | *Oxygen-binding physiology, bone-marrow synthesis, mechanisms behind low/high values, influencing factors, verified sources & clinical limitations of a single reading.* |
 
-> **Level 2 · Understand My Actual Report**
-> *"Your actual result for **Hemoglobin is `13.4 g/dL`** against the printed interval **`13.0–17.0 g/dL`**. It sits inside that range — **`0.4 g/dL` above the lower limit (`13.0`)** and **`3.6 g/dL` below the upper limit (`17.0`)**. Same-report related results: `RBC Count`, `Hematocrit (PCV)`, `MCV`, `MCH`."*
-
-> **Level 3 · Deep Scientific Understanding**
-> *Covers oxygen-binding physiology, bone-marrow synthesis, mechanisms behind lower/higher values, influencing factors (hydration, age, sex, red-cell indices), verified source references, and explicit limitations of one isolated reading.*
-
-Every parameter also includes an accessible **Unit Decoder** (`g/dL`, `mg/dL`, `mg/L`, `U/L`, `mmol/L`, `mEq/L`, `µmol/L`, `ng/mL`, `pg/mL`, `µg/dL`, `mm/hr`, `sec`, `mOsm/kg`, `fL`, `10^3/µL`, `/HPF`, `%`).
+> **📏 Built-in Unit Decoder:** Translates `g/dL`, `mg/dL`, `mg/L`, `U/L`, `mmol/L`, `mEq/L`, `µmol/L`, `ng/mL`, `pg/mL`, `µg/dL`, `mm/hr`, `sec`, `mOsm/kg`, `fL`, `10^3/µL`, `/HPF`, and `%` into everyday language.
 
 ---
 
-## 7-Layer AI Waterfall & Anti-Hallucination Gate
+## 🛡️ 7-Layer AI Waterfall & Safety Gate
 
 ```text
-1. Sarvam AI   →   2. Gemini   →   3. Groq   →   4. OpenRouter   →   5. Cerebras   →   6. Hugging Face   →   7. LocalDeterministicProvider
+1. Sarvam AI  →  2. Gemini  →  3. Groq  →  4. OpenRouter  →  5. Cerebras  →  6. Hugging Face  →  7. LocalDeterministicProvider
 ```
 
-- **Exact Error Classification:** Separates transient `429` rate limits (bounded backoff + `Retry-After`) from permanent `429` quota exhaustion (no retry, cooldown), `401/403` auth errors, `402` tier limits, `5xx`, timeouts, and malformed JSON.
-- **Adaptive `HTTP 413` Chunking:** Automatically halves oversized batches recursively and advances to the next provider if a single analyte exceeds payload limits.
-- **Transparent Attribution:** Badges clearly mark **Newly generated (live AI)**, **Cached**, or **Evidence-based local explanation (deterministic fallback)** — never disguising fallback output as external AI.
-- **Zero-Trust Validation:** Uploaded report text is treated strictly as untrusted data. Prompt injections inside documents cannot alter extracted numbers, leak API keys, or trigger diagnostic phrasing.
+- **🎯 Smart Error Classification:** Separates transient `429` rate limits (bounded backoff + `Retry-After`) from permanent `429` quota exhaustion (no wasted retries, triggers cooldown), `401/403` auth errors, `402` tier limits, `5xx`, timeouts, and malformed JSON.
+- **🧩 Adaptive `HTTP 413` Splitting:** Recursively halves oversized parameter batches on `413` and advances to the next provider when a single analyte exceeds payload limits.
+- **🏷️ Honest Attribution:** Badges clearly distinguish **Newly generated (live AI)**, **Cached**, and **Evidence-based local explanation (deterministic fallback)**.
+- **🧱 Prompt-Injection Defense:** Uploaded report text is treated strictly as untrusted data — embedded instructions cannot overwrite extracted values, leak keys, or trigger diagnostic phrasing.
 
 ---
 
-## Health Timeline & Longitudinal Comparison
+## 📈 Health Timeline & Longitudinal Comparison
 
-- **Date Integrity:** Orders reports strictly by verified clinical/report dates (missing or ambiguous dates are flagged explicitly — upload timestamps are never silently substituted).
-- **8 Non-Comparable Categories:** Single observation · Incompatible units · Different specimen types · Different laboratory methods · Qualitative results · Missing/ambiguous dates · Missing/invalid values · Duplicate/ambiguous entries.
-- **Clinical Neutrality:** Reports numerical direction (`increased` / `decreased` / `unchanged`) factually without assuming higher or lower automatically means "better" or "worse."
+- **📅 Verified Date Ordering:** Uses laboratory/report dates — missing or ambiguous dates are flagged explicitly rather than silently replaced with upload timestamps.
+- **🚫 8 Non-Comparable Categories:** Single observation · Incompatible units · Different specimen types · Different methodologies · Qualitative results · Missing/ambiguous dates · Missing/invalid values · Duplicate conflicts.
+- **⚖️ Clinical Neutrality:** Reports `increased` / `decreased` / `unchanged` factually without assuming a higher or lower value automatically means "better" or "worse."
 
 ---
 
-## Quality & Security Snapshot
+## ✅ Quality & Security Snapshot
 
 | Verification Area | Status | Evidence |
 |---|---|---|
-| **Backend Tests (`pytest` + PostgreSQL 16)** | **170 / 170 passed** | Unit, benchmark, security, extraction, AI waterfall, XAI, timeline & real PG16 integration |
-| **Frontend Tests (`node --test`)** | **56 / 56 passed** | Localization parity (`en`/`hi`/`gu`), theme persistence, validation, matching, timeline math |
-| **Lint & Production Build** | **0 errors** | ESLint clean + Vite production bundle (~`254 ms`) + 0 dev URLs/keys in `dist/` |
-| **GitHub Actions CI/CD** | **Passing** | Runs `pytest` (with `postgres:16-alpine`), `npm test`, `eslint`, `vite build` & Docker image builds |
-| **Security & IDOR Isolation** | **Verified** | `scrypt` passwords, `HttpOnly` JWT + DB revocation, `404` on foreign IDs, SQLi/XSS/path-traversal/ZIP-bomb guards |
-| **Secret Hygiene** | **Verified** | `0` API keys, `.env`, `.db`, or private files committed in git history |
+| **🧪 Backend Tests (`pytest` + PG 16)** | **170 / 170 passed** | Unit, benchmark, security, extraction, AI waterfall, XAI, timeline & real PG16 integration |
+| **🎨 Frontend Tests (`node --test`)** | **56 / 56 passed** | Localization parity (`en`/`hi`/`gu`), theme persistence, validation, matching & timeline math |
+| **🧹 Lint & Production Build** | **0 errors** | ESLint clean + Vite production bundle (~`254 ms`) + `0` dev URLs/keys in `dist/` |
+| **⚙️ GitHub Actions CI/CD** | **Passing** | Runs `pytest` (`postgres:16-alpine`), `npm test`, `eslint`, `vite build` & Docker image builds |
+| **🔐 Security & IDOR Isolation** | **Verified** | `scrypt`, `HttpOnly` JWT + DB revocation, `404` on foreign IDs, SQLi/XSS/ZIP-bomb guards |
+| **🙈 Secret Hygiene** | **Verified** | `0` API keys, `.env`, `.db`, or private files committed in git history |
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Prerequisites
 - **Python 3.13+** · **Node.js 22+** · `npm`
-- *Optional:* `tesseract` (scanned PDF OCR), `soffice`/LibreOffice (legacy `.doc` on Linux), PostgreSQL 16 (for local PG integration tests)
+- *Optional:* `tesseract` (scanned PDF OCR), `soffice` / LibreOffice (legacy `.doc` on Linux), PostgreSQL 16 (local PG integration tests)
 
-### 1. Start Backend
+### 1️⃣ Start Backend
 ```bash
 cd backend
 python3 -m venv .venv
@@ -230,16 +239,16 @@ cp .env.example .env   # Optional: add free AI provider keys (offline fallback w
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-### 2. Start Frontend
+### 2️⃣ Start Frontend
 ```bash
 cd frontend
 npm ci
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Visit **`http://127.0.0.1:5173`** — Vite automatically proxies `/api/*` to the FastAPI backend.
+Open **`http://127.0.0.1:5173`** — Vite automatically proxies `/api/*` to the FastAPI backend.
 
-### 3. Run All Tests
+### 3️⃣ Run All Tests
 ```bash
 # Backend (SQLite + local/service PostgreSQL 16)
 cd backend && .venv/bin/python -m pytest -q
@@ -250,39 +259,39 @@ cd frontend && npm test && npm run lint && npm run build
 
 ---
 
-## API Reference
+## 📡 API Reference
 
 <details>
-<summary><strong>Click to expand all 21 REST endpoints</strong></summary>
+<summary><strong>🔽 Click to expand all 21 REST endpoints</strong></summary>
 
 | Group | Method | Endpoint | Auth | Purpose |
 |---|---|---|---|---|
-| Health | `GET` | `/api/health` | Public | Database liveness probe |
-| Health | `GET` | `/api/ready` | Public | Readiness probe (DB + writable private storage) |
-| Auth | `POST` | `/api/auth/register` | Public | Register account & issue `HttpOnly` cookie |
-| Auth | `POST` | `/api/auth/login` | Public | Sign in & create DB-backed session |
-| Auth | `POST` | `/api/auth/logout` | Public | Revoke session & clear cookie |
-| Auth | `GET` | `/api/auth/me` | Required | Fetch authenticated user profile |
-| Auth | `PATCH` | `/api/auth/profile` | Required | Update name / email |
-| Auth | `POST` | `/api/auth/change-password` | Required | Rotate password & revoke prior sessions |
-| Auth | `DELETE` | `/api/auth/account` | Required | Permanently delete account, reports & stored files |
-| Dashboard | `GET` | `/api/dashboard` | Required | Aggregated metrics, recent reports & activity log |
-| Upload | `POST` | `/api/reports/upload` | Required | Upload, validate, extract & store report |
-| Reports | `GET` | `/api/reports` | Required | Paginated, searchable, sortable report history |
-| Reports | `GET` | `/api/reports/{report_id}` | Required | Full extracted report (user-isolated) |
-| Reports | `DELETE` | `/api/reports/{report_id}` | Required | Delete report & private stored file |
-| XAI / AI | `GET` | `/api/reports/{report_id}/xai` | Required | Deterministic Layer-1 XAI + cached explanations |
-| XAI / AI | `GET` | `/api/reports/{report_id}/explanation` | Required | Cached explanation (`?parameter=&language=`) |
-| XAI / AI | `POST` | `/api/reports/{report_id}/explain` | Required | Generate / regenerate validated 3-level explanation |
-| Ops | `GET` | `/api/ai/providers/status` | Admin | Provider health & circuit-breaker diagnostics |
-| Timeline | `GET` | `/api/reports/timeline/reports` | Required | List reports with date verification status |
-| Timeline | `POST` | `/api/reports/timeline/compare` | Required | Compare 2+ reports with compatibility guards |
-| Timeline | `POST` | `/api/reports/timeline/explain` | Required | Safety-validated summary of observed changes |
+| 🩺 Health | `GET` | `/api/health` | Public | Database liveness probe |
+| 🩺 Health | `GET` | `/api/ready` | Public | Readiness probe (DB + writable private storage) |
+| 🔐 Auth | `POST` | `/api/auth/register` | Public | Register account & issue `HttpOnly` cookie |
+| 🔐 Auth | `POST` | `/api/auth/login` | Public | Sign in & create DB-backed session |
+| 🔐 Auth | `POST` | `/api/auth/logout` | Public | Revoke session & clear cookie |
+| 🔐 Auth | `GET` | `/api/auth/me` | Required | Fetch authenticated user profile |
+| 🔐 Auth | `PATCH` | `/api/auth/profile` | Required | Update name / email |
+| 🔐 Auth | `POST` | `/api/auth/change-password` | Required | Rotate password & revoke prior sessions |
+| 🔐 Auth | `DELETE` | `/api/auth/account` | Required | Permanently delete account, reports & stored files |
+| 📊 Dashboard | `GET` | `/api/dashboard` | Required | Aggregated metrics, recent reports & activity log |
+| 📤 Upload | `POST` | `/api/reports/upload` | Required | Upload, validate, extract & store report |
+| 🗂️ Reports | `GET` | `/api/reports` | Required | Paginated, searchable, sortable report history |
+| 🗂️ Reports | `GET` | `/api/reports/{report_id}` | Required | Full extracted report (user-isolated) |
+| 🗂️ Reports | `DELETE` | `/api/reports/{report_id}` | Required | Delete report & private stored file |
+| 🧠 XAI / AI | `GET` | `/api/reports/{report_id}/xai` | Required | Deterministic Layer-1 XAI + cached explanations |
+| 🧠 XAI / AI | `GET` | `/api/reports/{report_id}/explanation` | Required | Cached explanation (`?parameter=&language=`) |
+| 🧠 XAI / AI | `POST` | `/api/reports/{report_id}/explain` | Required | Generate / regenerate validated 3-level explanation |
+| 🧰 Ops | `GET` | `/api/ai/providers/status` | Admin | Provider health & circuit-breaker diagnostics |
+| 📈 Timeline | `GET` | `/api/reports/timeline/reports` | Required | List reports with date verification status |
+| 📈 Timeline | `POST` | `/api/reports/timeline/compare` | Required | Compare 2+ reports with compatibility guards |
+| 📈 Timeline | `POST` | `/api/reports/timeline/explain` | Required | Safety-validated summary of observed changes |
 
 </details>
 
 <details>
-<summary><strong>Click to expand Project Structure</strong></summary>
+<summary><strong>📁 Click to expand Project Structure</strong></summary>
 
 ```text
 .
@@ -319,7 +328,7 @@ cd frontend && npm test && npm run lint && npm run build
 </details>
 
 <details>
-<summary><strong>Click to expand Key Environment Variables</strong></summary>
+<summary><strong>🔑 Click to expand Key Environment Variables</strong></summary>
 
 | Variable | Side | Purpose |
 |---|---|---|
@@ -338,31 +347,31 @@ See [`backend/.env.example`](backend/.env.example) and [`frontend/.env.example`]
 
 ---
 
-## ₹0/month Free-Tier Deployment
+## ☁️ ₹0/month Free-Tier Deployment
 
 | Layer | Service | Config | Free-Tier Limits |
 |---|---|---|---|
-| **Frontend** | Cloudflare Pages / Vercel | `frontend/public/_redirects`, `frontend/vercel.json` | Unlimited bandwidth (Cloudflare), auto HTTPS |
-| **Backend** | Render Free Web Service | [`render.yaml`](render.yaml) | 512 MB RAM, sleeps after 15 min idle, ephemeral disk |
-| **Database** | Supabase Free PostgreSQL | `DATABASE_URL` (`psycopg_pool`, max `5`) | 500 MB DB, pauses after 7 days idle |
-| **Storage** | Supabase Private Bucket | `STORAGE_BACKEND=supabase` | 1 GB private storage, signed URLs only |
-| **CI/CD** | GitHub Actions | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Automated tests, lint, build & Docker validation |
+| **🌐 Frontend** | Cloudflare Pages / Vercel | `frontend/public/_redirects`, `frontend/vercel.json` | Unlimited bandwidth (Cloudflare), auto HTTPS |
+| **⚙️ Backend** | Render Free Web Service | [`render.yaml`](render.yaml) | 512 MB RAM, sleeps after 15 min idle, ephemeral disk |
+| **🗄️ Database** | Supabase Free PostgreSQL | `DATABASE_URL` (`psycopg_pool`, max `5`) | 500 MB DB, pauses after 7 days idle |
+| **🔒 Storage** | Supabase Private Bucket | `STORAGE_BACKEND=supabase` | 1 GB private storage, signed URLs only |
+| **🔄 CI/CD** | GitHub Actions | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Automated tests, lint, build & Docker validation |
 
-Full Docker Compose, backup, migration, and rollback steps live in **[`DEPLOYMENT.md`](DEPLOYMENT.md)**.
+📘 Full Docker Compose, backup, migration, and rollback steps live in **[`DEPLOYMENT.md`](DEPLOYMENT.md)**.
 
 ---
 
-## Known Limitations & Privacy Notice
+## ⚠️ Known Limitations & Privacy Notice
 
-- **External AI Transmission:** When external providers are enabled, **only extracted parameter names, values, units, reference intervals, flags, and specimen context** are sent over HTTPS — never account emails, passwords, or session cookies.
-- **Optional Binaries:** Scanned-only PDF OCR requires `tesseract`; legacy `.doc` conversion on Linux requires LibreOffice (`soffice`).
-- **Rate Limiter:** In-memory per process (`--workers 1`); multi-replica scaling requires Redis.
-- **Real Patient Data:** Do not upload real patient PHI to third-party free-tier services without completing formal legal, privacy, and compliance review (HIPAA / DPDP / GDPR).
+- **🔒 External AI Transmission:** When external providers are enabled, **only extracted parameter names, values, units, reference intervals, flags, and specimen context** are sent over HTTPS — never account emails, passwords, or session cookies.
+- **🧩 Optional Binaries:** Scanned-only PDF OCR requires `tesseract`; legacy `.doc` conversion on Linux requires LibreOffice (`soffice`).
+- **⏱️ Rate Limiter:** In-memory per process (`--workers 1`); multi-replica scaling requires Redis.
+- **🏛️ Real Patient Data:** Do not upload real patient PHI to third-party free-tier services without formal legal, privacy, and compliance review (HIPAA / DPDP / GDPR).
 
 ---
 
 <div align="center">
 
-<sub><b>Hermeneus</b> · Built for clarity, grounded in evidence, designed around clinical safety.</sub>
+<sub><b>Hermeneus</b> · Built for clarity, grounded in evidence, designed around clinical safety. ✨</sub>
 
 </div>
