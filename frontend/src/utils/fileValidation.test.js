@@ -5,7 +5,9 @@ import {
   getFileExtension,
   getFormatBadgeLabel,
   MAX_FILE_SIZE_BYTES,
+  SUPPORTED_ACCEPT_ATTR,
   SUPPORTED_EXTENSIONS,
+  SUPPORTED_MIME_TYPES,
   validateDocxFile,
   validateMedicalReportFile,
   validateMedicalReportFiles,
@@ -25,11 +27,28 @@ test('validates all supported medical report extensions cleanly', () => {
   }
 })
 
+test('validates supported image extensions (.jpg, .jpeg, .png) and accept attribute', () => {
+  for (const [ext, mime] of [
+    ['.jpg', 'image/jpeg'],
+    ['.jpeg', 'image/jpeg'],
+    ['.png', 'image/png'],
+  ]) {
+    const result = validateMedicalReportFile(mockFile(`report_scan${ext}`, 2048, mime))
+    assert.equal(result.valid, true, `Expected ${ext} to be valid`)
+    assert.equal(result.errorCode, null)
+    assert.equal(result.extension, ext)
+    assert.ok(SUPPORTED_EXTENSIONS.includes(ext))
+    assert.ok(SUPPORTED_ACCEPT_ATTR.includes(ext))
+  }
+  assert.ok(SUPPORTED_MIME_TYPES.includes('image/jpeg'))
+  assert.ok(SUPPORTED_MIME_TYPES.includes('image/png'))
+})
+
 test('rejects unsupported, empty, and oversized files with structured error codes', () => {
-  const unsupported = validateMedicalReportFile(mockFile('scan.png', 2048, 'image/png'))
+  const unsupported = validateMedicalReportFile(mockFile('scan.gif', 2048, 'image/gif'))
   assert.equal(unsupported.valid, false)
   assert.equal(unsupported.errorCode, 'unsupported_type')
-  assert.equal(unsupported.detectedType, '.png')
+  assert.equal(unsupported.detectedType, '.gif')
 
   const empty = validateMedicalReportFile(mockFile('empty.pdf', 0))
   assert.equal(empty.valid, false)

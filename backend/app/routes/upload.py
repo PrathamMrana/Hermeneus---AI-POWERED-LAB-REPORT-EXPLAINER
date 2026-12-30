@@ -62,9 +62,9 @@ async def _read_bounded_bytes(upload: UploadFile, max_bytes: int) -> bytes:
     response_model=ReportExtractionResponse,
     summary="Upload and extract a multi-format laboratory report for the authenticated user",
     description=(
-        "Requires authentication. Accepts PDF, DOCX, DOC, TXT, RTF, and ODT medical reports, "
-        "enforces extension/MIME/signature/archive bounds, extracts normalized text and tables, "
-        "runs the full Hermeneus medical parsing pipeline unchanged, persists the result scoped "
+        "Requires authentication. Accepts PDF, DOCX, DOC, TXT, RTF, ODT, JPG, JPEG, and PNG medical reports, "
+        "enforces extension/MIME/signature/archive bounds, extracts normalized text and tables for documents, "
+        "validates images without OCR, persists the result scoped "
         "to the authenticated user, and returns structured JSON."
     ),
 )
@@ -94,7 +94,7 @@ async def upload_report_document(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=(
                 f"Unsupported file type ({detected}). Accepted formats: "
-                "PDF (.pdf), Word (.docx, .doc), OpenDocument (.odt), Rich Text (.rtf), and Text (.txt)."
+                "PDF (.pdf), Word (.docx, .doc), OpenDocument (.odt), Rich Text (.rtf), Text (.txt), and Images (.jpg, .jpeg, .png)."
             ),
         )
 

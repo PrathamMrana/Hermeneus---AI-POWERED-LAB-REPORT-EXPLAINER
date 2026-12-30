@@ -93,7 +93,7 @@ def test_rejects_corrupted_pdf_and_unsupported_uploads():
 
     img_resp = client.post(
         "/api/reports/upload",
-        files={"file": ("scan.png", b"\x89PNG\r\n\x1a\n", "image/png")},
+        files={"file": ("scan.gif", b"GIF89a", "image/gif")},
     )
     assert img_resp.status_code == 400
     assert "Unsupported file type" in img_resp.json()["detail"]

@@ -29,6 +29,9 @@ const FORMAT_BADGE_STYLES = {
   ODT: 'border-[#6D4C9E]/25 bg-[#F3EEF9] text-[#4E3179] dark:border-[#B392E8]/30 dark:bg-[#20192D] dark:text-[#C8B0F3]',
   RTF: 'border-[#9A6A25]/25 bg-[#FBF4E7] text-[#7A5117] dark:border-[#DCA45A]/30 dark:bg-[#261E12] dark:text-[#F0C27B]',
   TXT: 'border-[#59615E]/25 bg-[#F2F4F3] text-[#353C39] dark:border-[#8B9892]/30 dark:bg-[#1C2622] dark:text-[#C9D2CE]',
+  JPG: 'border-[#1E7E8C]/25 bg-[#EAF6F8] text-[#145963] dark:border-[#63C8D6]/30 dark:bg-[#112428] dark:text-[#8BE0EC]',
+  JPEG: 'border-[#1E7E8C]/25 bg-[#EAF6F8] text-[#145963] dark:border-[#63C8D6]/30 dark:bg-[#112428] dark:text-[#8BE0EC]',
+  PNG: 'border-[#1E7E8C]/25 bg-[#EAF6F8] text-[#145963] dark:border-[#63C8D6]/30 dark:bg-[#112428] dark:text-[#8BE0EC]',
 }
 
 function getValidationErrorMessage(item, copy) {

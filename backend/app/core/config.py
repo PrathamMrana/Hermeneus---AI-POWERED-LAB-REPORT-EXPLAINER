@@ -106,7 +106,7 @@ MAX_PDF_PAGES = max(1, int(os.getenv("MAX_PDF_PAGES", "50")))
 DOCUMENT_PROCESSING_TIMEOUT_SECONDS = max(
     5.0, float(os.getenv("DOCUMENT_PROCESSING_TIMEOUT_SECONDS", "30.0"))
 )
-ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".txt", ".rtf", ".odt"}
+ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".txt", ".rtf", ".odt", ".jpg", ".jpeg", ".png"}
 FRONTEND_ORIGINS = _parse_origins(os.getenv("FRONTEND_ORIGINS"))
 
 AUTH_SECRET_KEY = _load_or_create_secret_key()

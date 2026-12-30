@@ -33,7 +33,7 @@ from app.services.docx_extractor import (
     extract_docx_content,
 )
 from app.services.metadata_classifier import METADATA_KEY_MAP
-from app.services.storage_service import validate_zip_archive_security
+from app.services.storage_service import validate_image_security, validate_zip_archive_security
 from app.services.text_normalizer import match_header_role
 
 logger = logging.getLogger("hermeneus.document_extractor")
@@ -1656,6 +1656,44 @@ def _extract_doc_adapter(file_bytes: bytes) -> NormalizedDocumentExtraction:
 
 
 # ---------------------------------------------------------------------------
+# Image Validation Adapter (No OCR in this phase)
+# ---------------------------------------------------------------------------
+def _make_image_adapter(ext: str):
+    def _adapter(file_bytes: bytes) -> NormalizedDocumentExtraction:
+        try:
+            detected_format, width, height = validate_image_security(file_bytes, ext)
+        except ValueError as exc:
+            raise DocumentExtractionError(
+                str(exc),
+                code="invalid_image",
+                status_code=400,
+            ) from exc
+
+        notice = (
+            f"{detected_format} image validated ({width}x{height} px). "
+            "OCR text extraction is not yet enabled, so no medical parameters were extracted."
+        )
+        docx_data = _build_extracted_data(
+            ordered_blocks=[],
+            paragraphs=[],
+            tables=[],
+            section_count=1,
+            has_images=True,
+            unsupported_warnings=[notice],
+            page_prefixed_text="",
+        )
+        return NormalizedDocumentExtraction(
+            source_format=ext.lstrip("."),
+            document_data=docx_data,
+            page_count=1,
+            warnings=[notice],
+            unsupported_content_warnings=[notice],
+        )
+
+    return _adapter
+
+
+# ---------------------------------------------------------------------------
 # Unified Dispatcher
 # ---------------------------------------------------------------------------
 _FORMAT_ADAPTERS = {
@@ -1665,6 +1703,9 @@ _FORMAT_ADAPTERS = {
     ".txt": _extract_txt_adapter,
     ".rtf": _extract_rtf_adapter,
     ".odt": _extract_odt_adapter,
+    ".jpg": _make_image_adapter(".jpg"),
+    ".jpeg": _make_image_adapter(".jpeg"),
+    ".png": _make_image_adapter(".png"),
 }
 
 
@@ -1684,7 +1725,7 @@ def extract_document_by_format(
     adapter = _FORMAT_ADAPTERS.get(ext)
     if adapter is None:
         raise DocumentExtractionError(
-            f"Unsupported file format ({ext}). Accepted formats: PDF, DOCX, DOC, TXT, RTF, ODT.",
+            f"Unsupported file format ({ext}). Accepted formats: PDF, DOCX, DOC, TXT, RTF, ODT, JPG, JPEG, PNG.",
             code="unsupported_format",
             status_code=400,
         )

@@ -1,7 +1,7 @@
 export const MAX_FILE_SIZE_MB = 10
 export const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024
 
-export const SUPPORTED_EXTENSIONS = ['.pdf', '.docx', '.doc', '.txt', '.rtf', '.odt']
+export const SUPPORTED_EXTENSIONS = ['.pdf', '.docx', '.doc', '.txt', '.rtf', '.odt', '.jpg', '.jpeg', '.png']
 
 export const SUPPORTED_FORMAT_LABELS = {
   '.pdf': 'PDF Document',
@@ -10,6 +10,9 @@ export const SUPPORTED_FORMAT_LABELS = {
   '.txt': 'Plain Text (.txt)',
   '.rtf': 'Rich Text (.rtf)',
   '.odt': 'OpenDocument (.odt)',
+  '.jpg': 'JPEG Image (.jpg)',
+  '.jpeg': 'JPEG Image (.jpeg)',
+  '.png': 'PNG Image (.png)',
 }
 
 export const SUPPORTED_MIME_TYPES = [
@@ -21,6 +24,8 @@ export const SUPPORTED_MIME_TYPES = [
   'application/rtf',
   'text/rtf',
   'application/vnd.oasis.opendocument.text',
+  'image/jpeg',
+  'image/png',
 ]
 
 export const SUPPORTED_ACCEPT_ATTR = [
@@ -53,7 +58,7 @@ export function formatFileSize(bytes) {
 
 /**
  * Validates that a candidate File object is one of the supported medical report
- * formats (.pdf, .docx, .doc, .txt, .rtf, .odt), non-empty, and within 10 MB.
+ * formats (.pdf, .docx, .doc, .txt, .rtf, .odt, .jpg, .jpeg, .png), non-empty, and within 10 MB.
  */
 export function validateMedicalReportFile(file) {
   if (!file) {

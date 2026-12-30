@@ -9,6 +9,7 @@ import tempfile
 import zipfile
 
 import httpx
+from PIL import Image, UnidentifiedImageError
 
 from app.core.config import (
     MAX_DOCX_ARCHIVE_ENTRIES,
@@ -23,6 +24,9 @@ from app.core.config import (
 from app.services.docx_extractor import InvalidDocxError
 
 _ZIP_MAGIC_HEADERS = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+_JPEG_MAGIC_HEADER = b"\xff\xd8\xff"
+_PNG_MAGIC_HEADER = b"\x89PNG\r\n\x1a\n"
+_IMAGE_MAX_PIXELS = 40_000_000  # 40 MP decompression bomb guard
 
 _ALLOWED_MIMES_BY_EXT: dict[str, set[str]] = {
     ".pdf": {"application/pdf", "application/x-pdf", "application/octet-stream", ""},
@@ -46,6 +50,9 @@ _ALLOWED_MIMES_BY_EXT: dict[str, set[str]] = {
         "application/octet-stream",
         "",
     },
+    ".jpg": {"image/jpeg", "image/jpg", "image/pjpeg", "application/octet-stream", ""},
+    ".jpeg": {"image/jpeg", "image/jpg", "image/pjpeg", "application/octet-stream", ""},
+    ".png": {"image/png", "image/x-png", "application/octet-stream", ""},
 }
 
 
@@ -99,6 +106,54 @@ def validate_zip_archive_security(
 def validate_docx_security(file_bytes: bytes) -> None:
     """Preserved wrapper validating DOCX magic bytes and archive expansion limits."""
     validate_zip_archive_security(file_bytes, format_label="DOCX")
+
+
+def validate_image_security(file_bytes: bytes, extension: str) -> tuple[str, int, int]:
+    """
+    Validate image magic bytes, container format, pixel dimensions, and full image integrity.
+
+    Returns `(detected_format, width, height)` on success or raises `ValueError` with a safe message.
+    """
+    ext = extension.lower() if extension.startswith(".") else f".{extension.lower()}"
+    if ext not in {".jpg", ".jpeg", ".png"}:
+        raise ValueError(f"Unsupported image extension ({ext}). Accepted image formats: .jpg, .jpeg, .png.")
+
+    if not file_bytes:
+        raise ValueError(f"The uploaded {ext} file is empty (0 bytes).")
+
+    expected_format = "PNG" if ext == ".png" else "JPEG"
+    expected_magic = _PNG_MAGIC_HEADER if expected_format == "PNG" else _JPEG_MAGIC_HEADER
+    if not file_bytes.startswith(expected_magic):
+        raise ValueError(
+            f"Invalid {ext.lstrip('.').upper()} file. File signature does not match a valid {expected_format} image."
+        )
+
+    try:
+        with Image.open(io.BytesIO(file_bytes)) as probe:
+            if probe.format != expected_format:
+                raise ValueError(
+                    f"Image content format ({probe.format or 'unknown'}) does not match the {ext} file extension."
+                )
+            width, height = probe.size
+            if width <= 0 or height <= 0:
+                raise ValueError("Uploaded image has invalid dimensions.")
+            if width * height > _IMAGE_MAX_PIXELS:
+                raise ValueError(
+                    "Uploaded image dimensions exceed the maximum allowed pixel limit."
+                )
+            probe.verify()
+
+        with Image.open(io.BytesIO(file_bytes)) as decoded:
+            decoded.load()
+            return expected_format, width, height
+    except ValueError:
+        raise
+    except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
+        raise ValueError("Uploaded image exceeds safe decompression limits and was rejected.") from exc
+    except (UnidentifiedImageError, SyntaxError, OSError) as exc:
+        raise ValueError(
+            f"Corrupted or unreadable {ext.lstrip('.').upper()} image file."
+        ) from exc
 
 
 def save_private_document(
